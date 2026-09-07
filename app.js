@@ -2,14 +2,14 @@
     var deck = JSON.parse(tarotImages);
     const deckSize = 78;
     var numCards = deckSize;
-    var zIndex = deckSize;
+    var zIndex = deckSize + 100;
+    var zIndexPulled = deckSize;
     var index = 0;
     var isDragging = false;
     var startTime = Date.now();
 
     // Grab HTML elements
     var header = document.getElementById("header");
-    var briefing = document.getElementById("briefing");
     var icon = document.getElementById("icon");
     var reversed = document.getElementById("reversed");
     var uprightRadioButton = document.getElementById("uprightRadioButton");
@@ -30,6 +30,13 @@
     var card_link = document.getElementById("card_link");
     var card_link_text = document.getElementById("card_link_text");
     card_link_text.textContent = "Find more info on Google";
+
+    // Card pull tracking variables
+    var drawType = document.body.id;
+    var nextCardIndex = 0;
+    if (drawType == "celtic-cross") {
+        var celticCrossLayout = document.getElementById("celtic-cross-layout");
+    }
 
     function cardUp(e) {
         e.target.style.transform = "translateY(-20px)";
@@ -56,7 +63,7 @@
         // Create the card object as a div element
         var card = document.createElement("div");
         card.setAttribute("class", "card");
-        card.setAttribute("id", index); // card position in shuffle
+        card.setAttribute("data-index-shuffle", index); // card position in shuffle
         card.setAttribute("data-index", cardIndex); // card position in an unshuffled deck
         card.setAttribute("data-name", cardName);
         card.setAttribute("image-path", cardImage);
@@ -81,7 +88,6 @@
 
     // Unhide divs for shuffled and pulled cards (after shuffle is complete)
     function showCards() {
-        briefing.style.setProperty("display", "none");
         shuffled.style.setProperty("display", "flex");
         icon.style.setProperty("display", "none");
         reversed.style.setProperty("display", "block");
@@ -95,8 +101,83 @@
         close_button_container.addEventListener("click", (e) => unpick(e));
     };
 
+    // Increment the index of the next card to be drawn and update the nextCard variable
+    // Return true if a new card was successfully incremented, false if the spread is full
+    function incrementCard() {
+        nextCardIndex++;
+        if (drawType == "one-card") {
+            if (nextCardIndex <= 1) {
+                nextCard = document.getElementById(`card-pulled`);
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+        else if (drawType == "three-card") {
+            if (nextCardIndex <= 3) {
+                nextCard = document.getElementById(`card-pulled-${nextCardIndex}`);
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+        else if (drawType == "celtic-cross") {
+            if (nextCardIndex <= 10) {
+                nextCard = document.getElementById(`card-pulled-${nextCardIndex}`);
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+    }
+
+    // Check if the spread is full based on the draw type and the next card index
+    function isSpreadFull() {
+        if (drawType == "one-card") {
+            return (nextCardIndex + 1) > 1;
+        }
+        else if (drawType == "three-card") {
+            return (nextCardIndex + 1) > 3;
+        }
+        else if (drawType == "celtic-cross") {
+            return (nextCardIndex + 1) > 10;
+        }
+        return false;
+    }
+
     // Show a shuffled card (move from shuffled div to pulled div)
     function reveal(e) {
+
+        // For non-limitless draw types, increment the next card index but stop if the spread is full
+        if (drawType != "limitless") {
+            if (incrementCard() == false) {
+                return;
+            }
+        }
+
+        // If the spread is full, remove the hover events from all remaining shuffled cards
+        if (isSpreadFull()) {
+            var child = shuffled.firstElementChild;
+            while (child) {
+                child.removeEventListener("mouseover", cardUp);
+                child.removeEventListener("mouseout", cardDown);
+                child = child.nextElementSibling;
+            }
+            if (drawType == "one-card") {
+                header.textContent = "Here is your single card";
+            }
+            else if (drawType == "three-card") {
+                header.textContent = "Here is your three-card spread";
+            }
+            else if (drawType == "celtic-cross") {
+                header.textContent = "Here is your Celtic Cross spread";
+            }
+        }
+
+        e.preventDefault();
 
         // Copy the card
         var card = e.target;
@@ -118,14 +199,86 @@
         clone.style.setProperty("margin", "5px 5px 5px 5px");
 
         // Rotate the card if it is reversed and the checkbox is checked
-        if (clone.getAttribute("data-upright") == "false" && reversedRadioButton.checked)
+        var cardReversed = clone.getAttribute("data-upright") == "false" && reversedRadioButton.checked;
+        if (cardReversed)
             clone.style.transform = "rotate(180deg)";
 
         // Add events to show the card when clicked
         clone.addEventListener("click", () => pick(imagePath, clone.title, card.getAttribute("data-upright")));
 
-        // Add the flipped card to the pulled area, remove from shuffled area
-        pulled.appendChild(clone);
+        // Set the z-index of the cloned card to ensure it appears on top of previously pulled cards
+        clone.style.zIndex = zIndexPulled;
+        zIndexPulled--;
+        
+        // Handle the card placement based on the draw type
+        if (drawType == "limitless") {
+            // Add the flipped card to the pulled area, remove from shuffled area
+            pulled.appendChild(clone);
+        }
+        else {
+            // Get bounding rectangle for celtic cross
+            if (drawType == "celtic-cross") {
+
+                var hasScrollTop = false;
+                var hasScrollLeft = false;
+
+                // If there's a vertical overflow in the celtic cross layout
+                if (pulled.scrollHeight > pulled.clientHeight) {
+                    // Move the scroll position to center the content vertically
+                    hasScrollTop = true;
+                    var scrollTop = nextCard.offsetTop - (pulled.clientHeight - nextCard.offsetHeight) / 2;
+                }
+
+                // If there's a horizontal overflow in the celtic cross layout
+                if (pulled.scrollWidth > pulled.clientWidth) {
+                    // Move the scroll position to center the content horizontally
+                    hasScrollLeft = true;
+                    var scrollLeft = nextCard.offsetLeft - (pulled.clientWidth - nextCard.offsetWidth) / 2;
+                }
+
+                // Implement the actual scrolling based on the calculated scroll positions
+                if (hasScrollTop && hasScrollLeft) {
+                    pulled.scrollTo({
+                        top: scrollTop,
+                        left: scrollLeft,
+                        behavior: "instant"
+                    }); 
+                }
+                else if (hasScrollTop) {
+                    pulled.scrollTo({
+                        top: scrollTop,
+                        behavior: "instant"
+                    });
+                }
+                else if (hasScrollLeft) {
+                    pulled.scrollTo({
+                        left: scrollLeft,
+                        behavior: "instant"
+                    });
+                }
+
+                // Position the cloned card at the same location as the next card
+                clone.style.setProperty("top", nextCard.offsetTop + "px");
+                clone.style.setProperty("left", nextCard.offsetLeft + "px");
+                clone.style.setProperty("position", "absolute");
+
+                // For the second card in the celtic cross, apply special rotation handling
+                if (nextCardIndex == 2) {
+                    if (cardReversed) {
+                        clone.style.transform = "rotate(-90deg)";
+                    }
+                    else {
+                        clone.style.transform = "rotate(90deg)";
+                    }
+                    clone.style.zIndex = deckSize + 1;
+                }
+            }
+            
+            // Replace the next card in the layout with the cloned card
+            var nextCardID = nextCard.getAttribute("id");
+            nextCard.replaceWith(clone);
+            clone.setAttribute("id", nextCardID);
+        }
 
         // Get current viewport bounding rectangles
         var cardRect = card.getBoundingClientRect();
@@ -149,7 +302,17 @@
         }, { once: true });
 
         // Apply the translation transformation
-        card.style.transform = `translate(${xDiff}px, ${yDiff}px)`;
+        if (drawType == "celtic-cross" && nextCardIndex == 2) {
+            if (cardReversed) {
+                card.style.transform = `translate(${xDiff+30}px, ${yDiff-30}px) rotate(90deg)`;
+            }
+            else {
+                card.style.transform = `translate(${xDiff+30}px, ${yDiff-30}px) rotate(-90deg)`;
+            }
+        }
+        else {
+            card.style.transform = `translate(${xDiff}px, ${yDiff}px)`;
+        }
         card.style.transform = `margin: 5px 5px 5px 5px`;
     }
 
@@ -242,13 +405,38 @@
     function orientPulledCards(e) {
         var showReversed = reversedRadioButton.checked;
 
-        var child = pulled.firstElementChild;
+        if (drawType == "celtic-cross") {
+            var parentDiv = celticCrossLayout;
+        }
+        else {
+            var parentDiv = pulled;
+        }
+
+        var child = parentDiv.firstElementChild;
 
         while (child) {
-            child.style.transform = "none";
             var childUpright = child.getAttribute("data-upright") == "true";
-            if (!childUpright && showReversed)
-                child.style.transform = "rotate(180deg)";
+
+            // For the celtic-cross layout, the second card is rotated 90 degrees if upright, -90 degrees if reversed
+            if ((drawType == "celtic-cross") && (child.getAttribute("id") == "card-pulled-2")) {
+                child.style.transformOrigin = "center center";
+                if (!childUpright && showReversed) {
+                    child.style.transform = "rotate(-90deg)";
+                }
+                else {
+                    if (child.style.transform !== "rotate(90deg)") {
+                        child.style.transform = "rotate(90deg)";
+                    }
+                }
+            }
+
+            // For all other cards, if reversed and the reversed option is shown, rotate 180 degrees
+            else {
+                child.style.transform = "none";
+                if (!childUpright && showReversed) {
+                    child.style.transform = "rotate(180deg)";
+                }
+            }
             child = child.nextElementSibling;
         }
     }

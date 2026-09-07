@@ -1,0 +1,54 @@
+<!--
+    © 2022-2026 Robert Bruce Rutherford III
+    MIT License
+    https://github.com/rbrutherford3/Tarot
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="text/javascript" src="/tarot-images.js"></script>
+    <script defer type="text/javascript" src="/app.js"></script>
+    <link rel="stylesheet" href="/overscroll.css">
+    <link rel="stylesheet" href="/style.css">
+    <title>Tarot Draw</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+</head>
+<body id="three-card">
+    <h2 id="header">Tap (or click) and drag to shuffle</h2>
+    <img id="icon" src="icon.png">
+    <div id="reversed">
+        <input type="radio" id="uprightRadioButton" name="reversed">
+        <label for="uprightRadioButton" id="uprightLabel">Upright Only</label>
+        <input type="radio" id="reversedRadioButton" name="reversed" checked>
+        <label for="reversedRadioButton" id="reversedLabel">Show Reversed</label>
+    </div>
+    <div id="pulled" class="pulled">
+        <div id="card-pulled-1" class="card-pulled"></div>
+        <div id="card-pulled-2" class="card-pulled"></div>
+        <div id="card-pulled-3" class="card-pulled"></div>
+    </div>
+    <div id="shuffled"></div>
+    <div id="overlay">
+        <div id="container">
+            <div id="close_button_row">
+                <div id="close_button_container">
+                    <div id="close_button_text">CLOSE</div>
+                    <button id="close_button" aria-label="Close">&times;</button>
+                </div>
+            </div>
+            <div id="card_name">
+                <h3 id="card_name_text"></h3>
+                <img id="picked" alt="">
+                <div id="card_link">
+                    <h3 id="card_link_text"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

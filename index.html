@@ -4,12 +4,11 @@
     https://github.com/rbrutherford3/Tarot
 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="scroll-behavior: smooth;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="text/javascript" src="/tarot-images.js"></script>
-    <script defer type="text/javascript" src="/app.js"></script>
     <link rel="stylesheet" href="/style.css">
     <title>Tarot Draw</title>
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
@@ -17,34 +16,18 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="manifest" href="/favicon/site.webmanifest">
 </head>
-<body>
-    <h1 id="header">Tap (or click) and drag to shuffle</h1>
+<body style="scroll-behavior: smooth;">
+    <h1>Tarot Draw</h1>
     <img id="icon" src="icon.png">
     <p id="briefing">This is an authentic shuffle. It is all you. There is no artificial intelligence. There are no computer-based random number generators. It uses the location of your click or press on the screen combined with the time it was pressed to mix the deck. It is also open source, so you can see for yourself how it works. Shuffle away!</p>
-    <div id="reversed">
-        <input type="radio" id="uprightRadioButton" name="reversed">
-        <label for="uprightRadioButton" id="uprightLabel">Upright Only</label>
-        <input type="radio" id="reversedRadioButton" name="reversed" checked>
-        <label for="reversedRadioButton" id="reversedLabel">Show Reversed</label>
+    <div id="nav-buttons">
+        <a href="/one-card.html"><button class="nav-button">Single Card Draw</button></a>
+        <a href="/three-card.html"><button class="nav-button">Three Card Spread</button></a>
+        <a href="/celtic-cross.html"><button class="nav-button">Celtic Cross Spread</button></a>
+        <a href="/limitless.html"><button class="nav-button">Limitless Draw<br>(custom spreads)</button></a>
     </div>
-    <div id="pulled"></div>
-    <div id="shuffled"></div>
-    <div id="overlay">
-        <div id="container">
-            <div id="close_button_row">
-                <div id="close_button_container">
-                    <div id="close_button_text">CLOSE</div>
-                    <button id="close_button" aria-label="Close">&times;</button>
-                </div>
-            </div>
-            <div id="card_name">
-                <h2 id="card_name_text"></h2>
-                <img id="picked" alt="">
-                <div id="card_link">
-                    <h2 id="card_link_text"></h2>
-                </div>
-            </div>
-        </div>
+    <div id="github-link">
+        <a href="https://github.com/rbrutherford3/Tarot" target="_blank" rel="noopener noreferrer"><img src="/github.png" alt="GitHub"></a>
     </div>
 </body>
 </html>

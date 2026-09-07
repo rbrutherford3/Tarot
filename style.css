@@ -1,5 +1,5 @@
 html, body {
-    overscroll-behavior-y: none;
+    overflow-x: hidden;
 }
 
 body {
@@ -12,7 +12,11 @@ body {
 
 /* Typography */
 h1 {
-    font-size: larger;
+    text-align: center;
+}
+
+h2 {
+    font-size: x-large;
     color: #f7f7f7;
     text-align: center;
     margin: 5px;
@@ -24,13 +28,45 @@ p {
     line-height: 1.5;
 }
 
-h2,
+h3,
 #card_link_text a {
+    font-size: larger;
     color: #f7f7f7;
     text-align: center;
     position: relative;
-    z-index: 2;
     margin: 0.5vw;
+}
+
+.nav-button {
+  background-color: transparent;
+  border: 2px solid #f7f7f7;
+  color: #f7f7f7;
+  width: 220px;
+  height: 80px;
+  margin: 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+button:hover {
+    background-color: #f7f7f7;
+    color: #1f1f1f;
+}
+
+#nav-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#github-link {
+    text-align: center;
+    margin: 20px 0;
 }
 
 #briefing {
@@ -47,12 +83,31 @@ h2,
 #shuffled {
     display: none;
     flex-wrap: wrap;
+}
+
+.pulled, #shuffled {
     align-content: flex-end;
 }
 
 #pulled {
     margin-top: 10px;
     min-height: 165px;
+}
+
+/* This additional styling is for the one-card, three-card, and celtic-cross layouts */
+.pulled, .pulled-celtic-cross {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.pulled-celtic-cross {
+    width: 100%;
+    height: min(100vh - 250px, 655px);
+    position: relative;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 #shuffled {
@@ -67,7 +122,6 @@ h2,
     background-size: contain;
     background-color: firebrick;
     vertical-align: text-top;
-    display: inline-block;
     height: 145px;
     width: 85px;
     border: 2px solid black;
@@ -78,10 +132,12 @@ h2,
 }
 
 .card {
+    display: inline-block;
     margin: 5px -80px 5px 5px; /* negative margin to stack the cards */
 }
 
 .card-pulled {
+    visibility: hidden;
     margin: 5px;
 }
 
@@ -191,6 +247,6 @@ h2,
     max-width: max-content;
     max-height: max-content;
     display: block;
-    margin: 10px auto;
+    margin: 25px auto;
     pointer-events: none;
 }

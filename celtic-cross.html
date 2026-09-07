@@ -1,0 +1,63 @@
+<!--
+    © 2022-2026 Robert Bruce Rutherford III
+    MIT License
+    https://github.com/rbrutherford3/Tarot
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="text/javascript" src="/tarot-images.js"></script>
+    <script defer type="text/javascript" src="/app.js"></script>
+    <link rel="stylesheet" href="/overscroll.css">
+    <link rel="stylesheet" href="/style.css">
+    <title>Tarot Draw</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+</head>
+<body id="celtic-cross">
+    <h2 id="header">Tap (or click) and drag to shuffle</h2>
+    <img id="icon" src="icon.png">
+    <div id="reversed">
+        <input type="radio" id="uprightRadioButton" name="reversed">
+        <label for="uprightRadioButton" id="uprightLabel">Upright Only</label>
+        <input type="radio" id="reversedRadioButton" name="reversed" checked>
+        <label for="reversedRadioButton" id="reversedLabel">Show Reversed</label>
+    </div>
+    <div id="pulled" class="pulled-celtic-cross">
+        <div id="celtic-cross-layout" style="position: relative; width: 525px; height: 625px; padding: 15px;">
+            <div id="card-pulled-1" class="card-pulled" style="position: absolute; top: 227px; left: 125px;"></div>
+            <div id="card-pulled-2" class="card-pulled" style="position: absolute; top: 227px; left: 125px; rotate: 90deg;"></div>
+            <div id="card-pulled-3" class="card-pulled" style="position: absolute; top: 382px; left: 125px;"></div>
+            <div id="card-pulled-4" class="card-pulled" style="position: absolute; top: 227px; left: 0px;"></div>
+            <div id="card-pulled-5" class="card-pulled" style="position: absolute; top: 72px; left: 125px;"></div>
+            <div id="card-pulled-6" class="card-pulled" style="position: absolute; top: 227px; left: 250px;"></div>            
+            <div id="card-pulled-7" class="card-pulled" style="position: absolute; top: 465px; left: 440px;"></div>
+            <div id="card-pulled-8" class="card-pulled" style="position: absolute; top: 310px; left: 440px;"></div>
+            <div id="card-pulled-9" class="card-pulled" style="position: absolute; top: 155px; left: 440px;"></div>
+            <div id="card-pulled-10" class="card-pulled" style="position: absolute; top: 0px; left: 440px;"></div>
+        </div>
+    </div>
+    <div id="shuffled"></div>
+    <div id="overlay">
+        <div id="container">
+            <div id="close_button_row">
+                <div id="close_button_container">
+                    <div id="close_button_text">CLOSE</div>
+                    <button id="close_button" aria-label="Close">&times;</button>
+                </div>
+            </div>
+            <div id="card_name">
+                <h3 id="card_name_text"></h3>
+                <img id="picked" alt="">
+                <div id="card_link">
+                    <h3 id="card_link_text"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
